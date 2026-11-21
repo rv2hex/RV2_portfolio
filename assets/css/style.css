@@ -3681,7 +3681,7 @@ body.theme-open .theme-panel {
 
   .intro-title { font-size: clamp(2.5rem, 11vw, 3.6rem); }
   .stats { grid-template-columns: 1fr 1fr; }
-  .stat { padding: 20px 18px 18px 0; }
+  .stat { padding: 20px 18px; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--line); }
   .stat-num { font-size: 3rem; }
@@ -3713,7 +3713,7 @@ body.theme-open .theme-panel {
   .ts-swatches i { height: 14px; flex: 1; }
 
   .process-grid { grid-template-columns: 1fr; }
-  .step { border-right: 0; border-top: 1px solid var(--line); padding: 24px 0 30px; }
+  .step { border-right: 0; border-top: 1px solid var(--line); padding: 24px 30px; }
   .step:first-child { border-top: 0; }
   .step p { max-width: 40ch; }
 
