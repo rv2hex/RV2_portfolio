@@ -4015,4 +4015,25 @@ body.theme-open .theme-panel {
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
   .preview-trigger { display: none !important; }
   .modal { display: none !important; }
+
+  /* Header tap targets. The controls default to 34px and SHRINK to 32px
+     below 768px, while the 40px floor only reaches them below 560px — so
+     from 561px to 900px every header control sat under the minimum, on the
+     homepage as much as on any secondary page. Being last in the file, this
+     rule also overrides the 768px shrink above. */
+  .theme-toggle,
+  .burger { width: 40px; height: 40px; }
+
+  /* The brand link is only as tall as its own text (~25px), so it falls
+     short of 40px everywhere. A transparent overlay widens the hit area
+     without padding, leaving the header at exactly the height it has now. */
+  .brand { position: relative; }
+  .brand::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+  }
 }
