@@ -3921,6 +3921,10 @@ body.theme-open .theme-panel {
 
   /* ---- readability floor ---- */
   .mono { font-size: 11px; }
+  /* .velocity-head .mono sets 0.55rem (8.8px) and outranks the .mono floor
+     above, which left "Selected disciplines" and "Concept work · 2026" as the
+     only two labels a reader must see below 11px. */
+  .velocity-head .mono { font-size: 11px; }
 
   .hero-eyebrow,
   .hero-note,

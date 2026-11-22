@@ -916,8 +916,31 @@
     return value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value);
   }
 
+  // WebKit maps en-IN compact notation onto "T" for thousands, so the
+  // ₹80,000 label renders as "₹80T" (eighty trillion) in Safari while Blink
+  // and Gecko show "₹80K". en-US is not a way out: it would flatten ₹2L to
+  // ₹200K. So compact INR is written by hand, matching what the other
+  // engines already show and what the static HTML fallback carries.
+  function compactInr(value) {
+    var units = [
+      { at: 100000000, div: 100000000, suffix: "Cr" },
+      { at: 100000, div: 100000, suffix: "L" },
+      { at: 1000, div: 1000, suffix: "K" }
+    ];
+    for (var i = 0; i < units.length; i++) {
+      if (value >= units[i].at) {
+        var n = value / units[i].div;
+        var shown = n >= 100 ? Math.round(n) : Math.round(n * 10) / 10;
+        return "₹" + shown + units[i].suffix;
+      }
+    }
+    return "₹" + value;
+  }
+
   function formatMoney(inr, code, compact) {
     var cfg = CURRENCIES[code];
+    var value = convertInr(inr, code);
+    if (compact && code === "INR") return compactInr(value);
     var options = {
       style: "currency",
       currency: code,
@@ -929,7 +952,7 @@
       options.compactDisplay = "short";
       options.maximumFractionDigits = 1;
     }
-    return new Intl.NumberFormat(cfg.locale, options).format(convertInr(inr, code));
+    return new Intl.NumberFormat(cfg.locale, options).format(value);
   }
 
   function moneyAmount(inr, code) {
