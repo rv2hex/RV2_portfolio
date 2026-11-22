@@ -108,6 +108,21 @@
   .cta-band h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 14px; }
   .cta-band p { color: var(--muted); max-width: 620px; margin: 0 auto 26px; line-height: 1.7; }
   .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* Ultra-narrow: .seg above is inline-flex, so it shrink-wraps to its
+     nowrap labels — 271px wide inside a 150px question column, pushing
+     the document 56px past the viewport at 280px and 16px at 320px. Let
+     it fill the column and let the labels wrap instead. */
+  @media (max-width: 360px) {
+    .seg { display: flex; flex-wrap: wrap; width: 100%; }
+    .seg label { flex: 1 1 0; min-width: 0; }
+    .seg span { padding: 14px 6px; font-size: 11px; white-space: normal; text-align: center; }
+
+    /* flex-basis 320px with the default min-width:auto pins this field to
+       its intrinsic input width (233px Chromium, 249px Firefox), which is
+       wider than the 240px column it sits in. */
+    .url-row input[type="url"] { min-width: 0; }
+  }
 </style>
 </head>
 <body>

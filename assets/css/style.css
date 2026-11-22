@@ -4037,3 +4037,33 @@ body.theme-open .theme-panel {
     right: 0;
   }
 }
+
+/* ============================================================
+   ULTRA-NARROW (<=360px): horizontal overflow
+   ------------------------------------------------------------
+   Below ~360px three elements pin themselves to a size the viewport
+   cannot hold and drag document.scrollWidth past the viewport:
+   the price band's min-content, the audit form's inline-flex
+   segmented control, and the case-study grid's 280px track floor.
+   Each is released here. Measured overflow before this block:
+   home +25px, audit +56px, case study +40px, all at 280px.
+   ============================================================ */
+@media (max-width: 360px) {
+  /* The band is a single 1fr track at this width, and 1fr resolves its
+     minimum to min-content — the non-wrapping "Enquire about white-label"
+     button — measuring 264px inside a 200px content box. */
+  .price-band { grid-template-columns: minmax(0, 1fr); }
+  .price-band-copy,
+  .price-band-meta { min-width: 0; }
+  .price-band-meta .btn { white-space: normal; max-width: 100%; text-align: left; }
+
+  /* The 3-up spec row floors its third track at the label's min-content
+     ("PRICING TIERS" letter-spaced = 91px in an 80px share), pushing the
+     document 5px wide. Release the floor and let the label wrap. */
+  .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spec { min-width: 0; }
+
+  /* "…(Living/Bedroom/Kitchen)…" is a single unbreakable token, so this
+     card's paragraph paints 73px past its 211px box. */
+  .case-card p { overflow-wrap: break-word; }
+}
