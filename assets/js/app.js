@@ -87,12 +87,28 @@
     var ringX = mouseX;
     var ringY = mouseY;
 
+    /* Section 08 is a solid red field where the red cursor is invisible, so
+       flag it while the pointer is over that section and let CSS recolour it
+       to the theme (black in light, white in dark). elementFromPoint also runs
+       on scroll: scrolling moves sections under a still pointer without ever
+       firing mouseover. */
+    var syncAccent = function () {
+      var el = document.elementFromPoint(mouseX, mouseY);
+      cursor.classList.toggle(
+        "is-on-accent",
+        !!(el && el.closest && el.closest(".contact"))
+      );
+    };
+
     document.addEventListener("mousemove", function (e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursor.style.transform = "translate3d(" + mouseX + "px," + mouseY + "px,0)";
       cursor.classList.remove("is-hidden");
+      syncAccent();
     });
+
+    window.addEventListener("scroll", syncAccent, { passive: true });
 
     document.addEventListener("mouseleave", function () {
       cursor.classList.add("is-hidden");

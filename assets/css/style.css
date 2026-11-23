@@ -393,6 +393,22 @@ html { scrollbar-width: thin; scrollbar-color: #2c2c2c var(--ink); }
 }
 #cursor.is-hidden { opacity: 0; }
 
+/* Section 08 (.contact) is a solid red field, so the red cursor disappears on
+   it. While the pointer is over that section the cursor takes the site's own
+   light/dark colour instead — black in the light theme, white in the dark. */
+#cursor.is-on-accent .cursor-dot { background: #fff; }
+html[data-theme="light"] #cursor.is-on-accent .cursor-dot { background: #000; }
+#cursor.is-on-accent .cursor-ring { border-color: rgba(255, 255, 255, 0.75); }
+html[data-theme="light"] #cursor.is-on-accent .cursor-ring { border-color: rgba(0, 0, 0, 0.7); }
+#cursor.is-on-accent.is-link .cursor-ring {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+html[data-theme="light"] #cursor.is-on-accent.is-link .cursor-ring {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: #000;
+}
+
 /* ---------- Theme wave ---------- */
 /* Animate the surfaces and text that actually carry the theme. A universal
    selector repainted every decorative node and dropped frames. */
