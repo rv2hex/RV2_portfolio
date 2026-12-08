@@ -153,7 +153,10 @@ test.describe("static integrity", () => {
     for (const file of htmlFiles) {
       const rel = path.relative(root, file).split(path.sep).join("/");
       const html = fs.readFileSync(file, "utf8");
-      if (/class="(?:process-grid|steps)"/.test(html) && !/data-reveal-group/.test(html)) {
+      // Only pages that actually animate .reveal in have a group to keep in
+      // sync — static step lists (no reveal classes) have nothing to opt into.
+      const animatesReveal = /class="[^"]*\breveal\b/.test(html);
+      if (animatesReveal && /class="(?:process-grid|steps)"/.test(html) && !/data-reveal-group/.test(html)) {
         problems.push(rel);
       }
     }

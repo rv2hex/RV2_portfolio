@@ -4083,3 +4083,28 @@ body.theme-open .theme-panel {
      card's paragraph paints 73px past its 211px box. */
   .case-card p { overflow-wrap: break-word; }
 }
+
+/* ============ FREE AUDIT BAND (index.html #audit) ============
+   The band reuses .pricing-head's two-column layout, but .pricing-head
+   sets align-items:end — correct for the pricing block, where the aside
+   column is the taller one. Here the headline is taller, so end-aligning
+   dropped it to the bottom of an empty grid cell with ~350px of dead
+   space above it. Top-align this band instead. */
+.audit-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.55fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+  margin-bottom: clamp(45px, 7vh, 80px);
+}
+.audit-head h2 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); max-width: 15ch; }
+.audit-head .pricing-aside p { max-width: 520px; }
+
+@media (max-width: 900px) {
+  .audit-head { grid-template-columns: 1fr; gap: 26px; }
+  .audit-head h2 { max-width: 17ch; }
+}
+@media (max-width: 560px) {
+  .audit-head .pricing-cta-actions { flex-direction: column; }
+  .audit-head .pricing-cta-actions .btn { width: 100%; }
+}

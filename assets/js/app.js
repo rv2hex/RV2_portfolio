@@ -36,11 +36,19 @@
   }
 
   if (preloader) {
-    if (reduceMotion || motionOff()) {
+    var introSeen = false;
+    try { introSeen = window.sessionStorage.getItem("rv2-intro") === "1"; } catch (e) {}
+
+    if (introSeen) {
+      // Return visit: open straight to the page, no1.7s preloader tax.
+      if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+      finishLoad();
+    } else if (reduceMotion || motionOff()) {
       if (loadPct) loadPct.textContent = "100";
       if (loadLine) loadLine.style.width = "100%";
       finishLoad();
     } else {
+      try { window.sessionStorage.setItem("rv2-intro", "1"); } catch (e) {}
       var loadStart = performance.now();
       var loadDuration = 1450;
       var tickLoad = function (now) {
@@ -483,6 +491,11 @@
 
   var counters = $$(".stat-num");
   if (typeof window.IntersectionObserver === "function" && !reduceMotion && !motionOff()) {
+    // The static markup carries the real numbers, so a no-JS or pre-scroll
+    // reader never sees 00. Zero them here instead — at this point the rows
+    // are still .reveal with opacity 0, so the count-up starts from 00
+    // without the finished value ever flashing backwards.
+    counters.forEach(function (el) { setCounter(el, 0); });
     var counterObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -495,6 +508,11 @@
   } else {
     counters.forEach(function (el) { setCounter(el, parseInt(el.getAttribute("data-count") || "0", 10)); });
   }
+
+  // Marks the critical layer (preloader, reveals, counters) as working.
+  // index.html watches for this flag and unlocks the page on its own if
+  // this file never runs or throws before this line.
+  rootEl.classList.add("rv2-ready");
 
   /* ---------- Work index hover preview ---------- */
   var peek = $("#work-peek");
