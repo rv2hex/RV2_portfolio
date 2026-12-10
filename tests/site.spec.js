@@ -10,6 +10,7 @@
 //   - process steps use the shared data-delay stagger API
 //   - collection hash links (#living/#dining/#bedroom/#workspace) filter the shop
 //   - core portfolio interactions: theme, currency, preview modal, mobile menu
+//   - every RV2 page shares one nav bar and a working mobile menu
 //   - the 3-step scope selector builds a pre-filled WhatsApp brief
 
 const { test, expect } = require("@playwright/test");
@@ -461,5 +462,72 @@ test.describe("portfolio interactions", () => {
     }
 
     expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  });
+
+  test("every RV2 page shares one nav bar and a working mobile menu", async ({ page }) => {
+    const rv2Pages = [
+      "/index.html",
+      "/web-design-mumbai/index.html",
+      "/website-audit/index.html",
+      "/white-label/index.html",
+      "/international/index.html",
+      "/case-study/casa-atelier/index.html",
+      "/case-study/modul/index.html",
+      "/case-study/furniture-now/index.html"
+    ];
+
+    // Hrefs are made page-relative so the homepage anchors and the sub-page
+    // ../index.html#anchors can be compared as one canonical link set.
+    const readNav = () =>
+      page.evaluate(() => {
+        const norm = (u) =>
+          (u || "")
+            .replace(/^(\.\.\/)+/, "")
+            .replace(/index\.html/, "")
+            .replace(/^website-audit\/$/, "AUDIT");
+        return {
+          desk: [...document.querySelectorAll(".desk-nav a")].map((a) => norm(a.getAttribute("href"))),
+          mobile: [...document.querySelectorAll("#menu nav a")].map((a) => norm(a.getAttribute("href"))),
+          structure: {
+            headerInner: !!document.querySelector(".site-header .header-inner"),
+            brandSub: !!document.querySelector(".brand-sub"),
+            availability: !!document.querySelector(".availability"),
+            themeToggle: !!document.getElementById("theme-toggle"),
+            burger: !!document.getElementById("burger"),
+            menu: !!document.getElementById("menu"),
+            cta: !!document.querySelector(".desk-nav a.btn-header, .header-right a.btn-header")
+          }
+        };
+      });
+
+    await blockExternal(page);
+    await page.goto("/index.html", { waitUntil: "domcontentloaded" });
+    const baseline = await readNav();
+    expect(baseline.desk.length).toBeGreaterThan(0);
+    expect(baseline.desk).toContain("AUDIT");
+    expect(baseline.mobile).toContain("AUDIT");
+    expect(Object.values(baseline.structure).every(Boolean)).toBe(true);
+
+    for (const url of rv2Pages) {
+      await page.goto(url, { waitUntil: "domcontentloaded" });
+      const nav = await readNav();
+      expect(nav.desk, `desktop nav differs on ${url}`).toEqual(baseline.desk);
+      expect(nav.mobile, `mobile nav differs on ${url}`).toEqual(baseline.mobile);
+      expect(nav.structure, `header structure differs on ${url}`).toEqual(baseline.structure);
+    }
+
+    // The hamburger has to actually open the menu on a sub-page — it used to
+    // target a #menu that only existed on the homepage.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/website-audit/index.html", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(800);
+    // The overlay is clipped, not visibility:hidden, so aria-hidden is the real closed state.
+    await expect(page.locator("#menu")).toHaveAttribute("aria-hidden", "true");
+    await page.click("#burger");
+    await expect(page.locator("body")).toHaveClass(/menu-open/);
+    await expect(page.locator("#menu nav a")).toHaveCount(baseline.mobile.length);
+    await expect(page.locator('#menu nav a:has-text("Free audit")')).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("body")).not.toHaveClass(/menu-open/);
   });
 });
