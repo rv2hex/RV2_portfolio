@@ -202,7 +202,8 @@
       <div class="hero-ctas">
         <a href="website-audit/" class="btn btn-red magnetic">Run the free website audit <span class="btn-arrow">→</span></a>
         <a href="#work" class="btn btn-ghost magnetic">View the collection <span class="btn-arrow">↓</span></a>
-        <a href="#contact" class="btn btn-ghost magnetic">Start a project</a>
+        <!-- "Start a project" lives in the sticky header on every screen, so it
+             is not repeated here: two hero choices, one decision. -->
       </div>
       <p class="hero-note mono">03 sites <span>·</span> 16 pages <span>·</span> from <span class="money" data-inr="15000">₹15,000</span></p>
     </div>
@@ -422,8 +423,9 @@
           </div>
 
           <div class="project-actions">
-            <button class="btn btn-red preview-trigger magnetic" data-project="casa">Explore every page</button>
-            <a class="btn btn-ghost magnetic" href="work/casa-atelier/index.html" target="_blank" rel="noopener">Open live site <span class="btn-arrow">↗</span></a>
+            <a class="btn btn-red magnetic" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20start%20with%20the%20Casa%20Atelier%20style%20adapted%20for%20my%20business." target="_blank" rel="noopener">Start with this style <span class="btn-arrow">↗</span></a>
+            <button class="btn btn-ghost preview-trigger magnetic" data-project="casa">Explore every page</button>
+            <a class="case-link" href="work/casa-atelier/index.html" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
             <a class="case-link" href="case-study/casa-atelier/">Case study <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -497,8 +499,9 @@
           </div>
 
           <div class="project-actions">
-            <button class="btn btn-red preview-trigger magnetic" data-project="modul">Explore every page</button>
-            <a class="btn btn-ghost magnetic" href="work/modul/index.html" target="_blank" rel="noopener">Open live site <span class="btn-arrow">↗</span></a>
+            <a class="btn btn-red magnetic" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20start%20with%20the%20MODUL%20style%20adapted%20for%20my%20business." target="_blank" rel="noopener">Start with this style <span class="btn-arrow">↗</span></a>
+            <button class="btn btn-ghost preview-trigger magnetic" data-project="modul">Explore every page</button>
+            <a class="case-link" href="work/modul/index.html" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
             <a class="case-link" href="case-study/modul/">Case study <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -571,8 +574,9 @@
           </div>
 
           <div class="project-actions">
-            <button class="btn btn-red preview-trigger magnetic" data-project="furniture">Explore every page</button>
-            <a class="btn btn-ghost magnetic" href="work/furniture-now/index.html" target="_blank" rel="noopener">Open live site <span class="btn-arrow">↗</span></a>
+            <a class="btn btn-red magnetic" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20start%20with%20the%20Furniture%20Now!%20style%20adapted%20for%20my%20business." target="_blank" rel="noopener">Start with this style <span class="btn-arrow">↗</span></a>
+            <button class="btn btn-ghost preview-trigger magnetic" data-project="furniture">Explore every page</button>
+            <a class="case-link" href="work/furniture-now/index.html" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
             <a class="case-link" href="case-study/furniture-now/">Case study <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -853,7 +857,7 @@
           <li>2 revision rounds</li>
         </ul>
         <a class="btn btn-red price-cta" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20the%20Standard%20site%3A%20%E2%82%B930%2C000%2C%205%20pages%2C%207-day%20delivery." target="_blank" rel="noopener">Book Standard <span class="btn-arrow">↗</span></a>
-        <a class="btn btn-outline-black" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20book%20a%2015-min%20call%20about%20a%20website." target="_blank" rel="noopener" style="margin-top:12px;width:100%;">Book a 15-min call <span class="btn-arrow">↗</span></a>
+        <a class="card-alt-link" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20book%20a%2015-min%20call%20about%20a%20website." target="_blank" rel="noopener">Prefer to talk first? Book a 15-min call <span aria-hidden="true">↗</span></a>
       </article>
 
       <article class="price-card reveal">
@@ -913,14 +917,59 @@
       <p class="compare-note">A template can look fine. It rarely feels like the business. The difference is art direction, motion and the thousand small decisions between them.</p>
     </div>
 
-    <div class="pricing-cta reveal">
-      <div>
-        <p class="mono">Not sure which scope fits?</p>
+    <!-- 3-step scope selector: qualifies the lead and composes the WhatsApp
+         brief itself, so the visitor never has to write one from scratch.
+         Works without JS — the default link already opens a valid message. -->
+    <div class="scope reveal" id="scope">
+      <div class="scope-head">
+        <p class="mono">Build your brief</p>
         <h3>Tell me what you sell. I’ll tell you what the site needs.</h3>
+        <p class="scope-sub">Three choices and the message writes itself — package, price, page count, timeline and industry arrive already filled in. No form, no signup.</p>
       </div>
-      <div class="pricing-cta-actions">
-        <a class="btn btn-red" href="mailto:rv2xx699@gmail.com?subject=Website%20project%20—%20let%27s%20talk">Start a project <span class="btn-arrow">↗</span></a>
-        <a class="btn btn-ghost" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20talk%20about%20a%20website." target="_blank" rel="noopener">WhatsApp <span class="btn-arrow">↗</span></a>
+
+      <div class="scope-steps">
+        <fieldset class="scope-step">
+          <legend class="mono"><span>01</span> Scope</legend>
+          <div class="scope-chips">
+            <button type="button" class="scope-chip" data-tier="Starter" data-price="15,000" data-pages="3" data-days="5">Starter <b>₹15,000</b></button>
+            <button type="button" class="scope-chip is-on" data-tier="Standard" data-price="30,000" data-pages="5" data-days="7" aria-pressed="true">Standard <b>₹30,000</b></button>
+            <button type="button" class="scope-chip" data-tier="Premium" data-price="60,000" data-pages="8" data-days="10">Premium <b>₹60,000</b></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="scope-step">
+          <legend class="mono"><span>02</span> Timeline</legend>
+          <div class="scope-chips">
+            <button type="button" class="scope-chip is-on" data-timeline="Standard" aria-pressed="true">Standard timeline</button>
+            <button type="button" class="scope-chip" data-timeline="Express (+30%)">Express <b>+30%</b></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="scope-step">
+          <legend class="mono"><span>03</span> Industry</legend>
+          <div class="scope-chips">
+            <button type="button" class="scope-chip" data-industry="Interiors">Interiors</button>
+            <button type="button" class="scope-chip" data-industry="Modular kitchens">Kitchens</button>
+            <button type="button" class="scope-chip" data-industry="Furniture retail">Furniture</button>
+            <button type="button" class="scope-chip" data-industry="Restaurant or café">Restaurant</button>
+            <button type="button" class="scope-chip" data-industry="Salon or clinic">Salon &amp; clinic</button>
+            <button type="button" class="scope-chip" data-industry="Education or coaching">Education</button>
+            <button type="button" class="scope-chip" data-industry="Real estate">Real estate</button>
+            <button type="button" class="scope-chip" data-industry="E-commerce or D2C">E-commerce</button>
+            <button type="button" class="scope-chip" data-industry="Something else">Other</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="scope-out">
+        <p class="scope-msg" id="scope-msg">Hi Rishi, I'd like a quote.
+
+Scope: Standard — ₹30,000 · 5 pages
+Timeline: standard, 7-day delivery</p>
+        <div class="scope-actions">
+          <a class="btn btn-red" id="scope-go" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20a%20quote.%0A%0AScope%3A%20Standard%20%E2%80%94%20%E2%82%B930%2C000%20%C2%B7%205%20pages%0ATimeline%3A%20standard%2C%207-day%20delivery" target="_blank" rel="noopener">Start on WhatsApp <span class="btn-arrow">↗</span></a>
+          <button class="btn btn-ghost" id="scope-copy" type="button">Copy brief</button>
+        </div>
       </div>
     </div>
   </div>

@@ -3227,6 +3227,102 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 }
 .pricing-cta-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 
+/* ---------- Scope selector — 3-step brief builder ---------- */
+.scope {
+  margin-top: 12px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+}
+.scope-head .mono { margin-bottom: 8px; color: var(--red); }
+.scope-head h3 {
+  max-width: 26ch;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.scope-sub {
+  max-width: 58ch;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.scope-steps { display: grid; gap: clamp(18px, 2.4vw, 26px); margin-top: clamp(26px, 3vw, 36px); }
+.scope-step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.scope-step legend {
+  padding: 0;
+  color: var(--muted-2);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.scope-step legend span { margin-right: 0.7em; color: var(--red); }
+.scope-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.scope-chip {
+  cursor: pointer;
+  padding: 0.85em 1.15em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.scope-chip b { margin-left: 0.5em; color: var(--muted); font-weight: 700; }
+.scope-chip:hover { border-color: var(--red); color: var(--red); }
+.scope-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.scope-chip.is-on { border-color: var(--red); background: var(--red); color: var(--on-accent); }
+.scope-chip.is-on b { color: rgba(var(--on-accent-rgb), 0.82); }
+.scope-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: clamp(26px, 3vw, 36px);
+  padding-top: clamp(20px, 2.4vw, 26px);
+  border-top: 1px solid var(--line-soft);
+}
+.scope-msg {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+  white-space: pre-line;
+  color: var(--bone-2);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+}
+.scope-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+#scope-copy.is-done { border-color: var(--red); color: var(--red); }
+
+/* One secondary text link inside a pricing card — keeps a single button there. */
+.card-alt-link {
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s var(--ease);
+}
+.card-alt-link:hover { color: var(--red); }
+
 .contact-price {
   margin-top: 18px;
   color: rgba(var(--on-accent-rgb), 0.7);

@@ -1471,6 +1471,120 @@
     }, 160);
   });
 
+  /* ---------- Scope selector — 3-step brief builder ---------- */
+  (function () {
+    var scope = document.getElementById("scope");
+    if (!scope) return;
+
+    var msgEl = document.getElementById("scope-msg");
+    var goEl = document.getElementById("scope-go");
+    var copyEl = document.getElementById("scope-copy");
+    if (!msgEl || !goEl) return;
+
+    var WA = "https://wa.me/919987279570?text=";
+    var state = {
+      tier: "Standard",
+      price: "30,000",
+      pages: "5",
+      days: "7",
+      timeline: "Standard",
+      industry: ""
+    };
+
+    var build = function () {
+      var express = state.timeline.indexOf("Express") === 0;
+      var lines = [
+        "Hi Rishi, I'd like a quote.",
+        "",
+        "Scope: " + state.tier + " \u2014 \u20b9" + state.price + " \u00b7 " + state.pages + " pages",
+        "Timeline: " + (express ? "express (+30%)" : "standard, " + state.days + "-day delivery")
+      ];
+      if (state.industry) lines.push("Industry: " + state.industry);
+      return lines.join("\n");
+    };
+
+    var sync = function () {
+      var tierChip = scope.querySelector("[data-tier].is-on");
+      var timeChip = scope.querySelector("[data-timeline].is-on");
+      var indChip = scope.querySelector("[data-industry].is-on");
+
+      if (tierChip) {
+        state.tier = tierChip.getAttribute("data-tier") || state.tier;
+        state.price = tierChip.getAttribute("data-price") || state.price;
+        state.pages = tierChip.getAttribute("data-pages") || state.pages;
+        state.days = tierChip.getAttribute("data-days") || state.days;
+      }
+      state.timeline = timeChip ? timeChip.getAttribute("data-timeline") || "Standard" : "Standard";
+      state.industry = indChip ? indChip.getAttribute("data-industry") || "" : "";
+
+      var text = build();
+      msgEl.textContent = text;
+      goEl.setAttribute("href", WA + encodeURIComponent(text));
+    };
+
+    Array.prototype.forEach.call(scope.querySelectorAll(".scope-chip"), function (chip) {
+      chip.setAttribute("aria-pressed", chip.classList.contains("is-on") ? "true" : "false");
+    });
+
+    Array.prototype.forEach.call(scope.querySelectorAll(".scope-chips"), function (group) {
+      group.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var chip = target.closest(".scope-chip");
+        if (!chip || !group.contains(chip)) return;
+
+        Array.prototype.forEach.call(group.querySelectorAll(".scope-chip"), function (other) {
+          var isOn = other === chip;
+          other.classList.toggle("is-on", isOn);
+          other.setAttribute("aria-pressed", isOn ? "true" : "false");
+        });
+        sync();
+      });
+    });
+
+    if (copyEl) {
+      copyEl.addEventListener("click", function () {
+        var text = build();
+        var done = function () {
+          copyEl.textContent = "Copied \u2713";
+          copyEl.classList.add("is-done");
+          window.setTimeout(function () {
+            copyEl.textContent = "Copy brief";
+            copyEl.classList.remove("is-done");
+          }, 2000);
+        };
+        var fallback = function () {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (err) {
+            /* clipboard blocked — the message is still on screen to copy by hand */
+          }
+          document.body.removeChild(area);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } catch (err) {
+            fallback();
+          }
+        } else {
+          fallback();
+        }
+      });
+    }
+
+    sync();
+  })();
+
   /* ---------- Init ---------- */
   window.addEventListener("load", function () {
     schedulePan();

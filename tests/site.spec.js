@@ -10,6 +10,7 @@
 //   - process steps use the shared data-delay stagger API
 //   - collection hash links (#living/#dining/#bedroom/#workspace) filter the shop
 //   - core portfolio interactions: theme, currency, preview modal, mobile menu
+//   - the 3-step scope selector builds a pre-filled WhatsApp brief
 
 const { test, expect } = require("@playwright/test");
 const fs = require("fs");
@@ -417,5 +418,48 @@ test.describe("portfolio interactions", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("body")).not.toHaveClass(/menu-open/);
     await expect(page.locator("#burger")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("scope selector composes a qualified WhatsApp brief", async ({ page }) => {
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await blockExternal(page);
+    await page.goto("/index.html", { waitUntil: "domcontentloaded" });
+
+    const scope = page.locator("#scope");
+    await scope.scrollIntoViewIfNeeded();
+    await expect(scope).toBeVisible();
+
+    // Static fallback: with no JS the button still opens a valid, priced message.
+    const defaultHref = await page.locator("#scope-go").getAttribute("href");
+    expect(defaultHref).toContain("https://wa.me/919987279570?text=");
+    expect(decodeURIComponent(defaultHref.split("?text=")[1])).toContain("Standard");
+
+    await page.click('#scope .scope-chip[data-tier="Premium"]');
+    await page.click('#scope .scope-chip[data-timeline="Express (+30%)"]');
+    await page.click('#scope .scope-chip[data-industry="Interiors"]');
+
+    const brief = decodeURIComponent(
+      (await page.locator("#scope-go").getAttribute("href")).split("?text=")[1]
+    );
+    expect(brief).toContain("Premium");
+    expect(brief).toContain("60,000");
+    expect(brief).toContain("8 pages");
+    expect(brief).toContain("express (+30%)");
+    expect(brief).toContain("Industry: Interiors");
+
+    await expect(page.locator('#scope .scope-chip[data-tier="Premium"]')).toHaveClass(/is-on/);
+    await expect(page.locator("#scope-msg")).toContainText("Premium");
+    expect(await page.locator("#scope .scope-chips").first().locator(".scope-chip.is-on").count()).toBe(1);
+
+    // One conversion action per project card, each prefilled with that build.
+    const styleLinks = page.locator(".project-actions a.btn-red");
+    await expect(styleLinks).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      expect(await styleLinks.nth(i).getAttribute("href")).toContain("wa.me/919987279570?text=");
+    }
+
+    expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   });
 });
