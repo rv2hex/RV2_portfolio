@@ -506,7 +506,7 @@ test.describe("portfolio interactions", () => {
     const baseline = await readNav();
 
     // The canonical bar. Nothing is added or removed without this changing.
-    const canonical = ["work-index", "capabilities", "themes", "pricing", "AUDIT", "contact"];
+    const canonical = ["work-index", "capabilities", "themes", "pricing", "AUDIT", "about", "contact"];
     expect(baseline.desk, "desktop nav is not the canonical six").toEqual(canonical);
     expect(baseline.mobile, "mobile nav is not the canonical six").toEqual(canonical);
     expect(Object.values(baseline.structure).every(Boolean)).toBe(true);
