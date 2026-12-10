@@ -10,7 +10,7 @@
 //   - process steps use the shared data-delay stagger API
 //   - collection hash links (#living/#dining/#bedroom/#workspace) filter the shop
 //   - core portfolio interactions: theme, currency, preview modal, mobile menu
-//   - every RV2 page shares one nav bar and a working mobile menu
+//   - every RV2 page shares one canonical six-item nav bar and a working menu
 //   - the 3-step scope selector builds a pre-filled WhatsApp brief
 
 const { test, expect } = require("@playwright/test");
@@ -484,6 +484,7 @@ test.describe("portfolio interactions", () => {
           (u || "")
             .replace(/^(\.\.\/)+/, "")
             .replace(/index\.html/, "")
+            .replace(/^#/, "")
             .replace(/^website-audit\/$/, "AUDIT");
         return {
           desk: [...document.querySelectorAll(".desk-nav a")].map((a) => norm(a.getAttribute("href"))),
@@ -503,9 +504,11 @@ test.describe("portfolio interactions", () => {
     await blockExternal(page);
     await page.goto("/index.html", { waitUntil: "domcontentloaded" });
     const baseline = await readNav();
-    expect(baseline.desk.length).toBeGreaterThan(0);
-    expect(baseline.desk).toContain("AUDIT");
-    expect(baseline.mobile).toContain("AUDIT");
+
+    // The canonical bar. Nothing is added or removed without this changing.
+    const canonical = ["work-index", "capabilities", "themes", "pricing", "AUDIT", "contact"];
+    expect(baseline.desk, "desktop nav is not the canonical six").toEqual(canonical);
+    expect(baseline.mobile, "mobile nav is not the canonical six").toEqual(canonical);
     expect(Object.values(baseline.structure).every(Boolean)).toBe(true);
 
     for (const url of rv2Pages) {
