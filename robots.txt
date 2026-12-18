@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rv2hex.github.io/RV2_portfolio/sitemap.xml
